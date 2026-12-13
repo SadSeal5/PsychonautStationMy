@@ -20,7 +20,8 @@
 	if(!istype(mod))
 		return
 	var/obj/item/mod/module/dna_lock/reinforced/lock = locate(/obj/item/mod/module/dna_lock/reinforced) in mod.modules
-	lock?.dna = ninja.dna?.unique_enzymes
+	if(lock)
+		lock.dna = ninja.dna?.unique_enzymes
 	var/obj/item/mod/module/weapon_recall/recall = locate(/obj/item/mod/module/weapon_recall) in mod.modules
 	if(recall)
 		var/obj/item/weapon

@@ -9,10 +9,10 @@
 		suit = locate(/obj/item/mod/control) in user.contents
 	if(!istype(suit))
 		return
-	var/obj/item/mod/module/stealth/stealth_mod = locate() in suit.modules
+	var/obj/item/mod/module/stealth/stealth_mod = locate(/obj/item/mod/module/stealth) in suit.modules
 	if(stealth_mod?.active)
 		stealth_mod.unstealth(user)
-	var/obj/item/mod/module/hologram_decoy/ninja/decoy_mod = locate() in suit.modules
+	var/obj/item/mod/module/hologram_decoy/ninja/decoy_mod = locate(/obj/item/mod/module/hologram_decoy/ninja) in suit.modules
 	if(decoy_mod?.stealth_timer)
 		decoy_mod.end_stealth(decoy_mod.stealth_wearer_ref)
 
@@ -1272,7 +1272,7 @@
 		return
 	UnregisterSignal(ninja, list(COMSIG_LIVING_UNARMED_ATTACK, COMSIG_ATOM_BULLET_ACT, COMSIG_MOB_THROW, COMSIG_MOB_ITEM_ATTACK, COMSIG_ATOM_ATTACKBY, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_HITBY, COMSIG_ATOM_HULK_ATTACK, COMSIG_ATOM_ATTACK_PAW, COMSIG_CARBON_CUFF_ATTEMPTED, COMSIG_MOB_FIRED_GUN))
 	REMOVE_TRAIT(ninja, TRAIT_SILENT_FOOTSTEPS, REF(src))
-	var/obj/item/mod/module/stealth/stealth_mod = locate() in mod?.modules
+	var/obj/item/mod/module/stealth/stealth_mod = locate(/obj/item/mod/module/stealth) in mod?.modules
 	if(stealth_mod?.active)
 		animate(ninja, alpha = stealth_mod.stealth_alpha, time = 0.5 SECONDS)
 	else
@@ -1287,6 +1287,8 @@
 	speed = -0.3
 	density = TRUE
 	var/detonated = FALSE
+	/// Stoppable timer that detonates the decoy if it is not triggered sooner.
+	var/detonate_timer
 	var/datum/weakref/creator_ref
 
 /mob/living/basic/illusion/ninja_decoy/Initialize(mapload)
@@ -1294,7 +1296,7 @@
 	RegisterSignals(src, list(COMSIG_MOB_ITEM_ATTACK, COMSIG_ATOM_ATTACKBY, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HULK_ATTACK), PROC_REF(on_attacked))
 	RegisterSignal(src, COMSIG_ATOM_PREHITBY, PROC_REF(on_pre_hitby))
 	RegisterSignal(src, COMSIG_ATOM_HITBY, PROC_REF(on_hitby))
-	addtimer(CALLBACK(src, PROC_REF(detonate)), 5 SECONDS)
+	detonate_timer = addtimer(CALLBACK(src, PROC_REF(detonate)), 5 SECONDS, TIMER_STOPPABLE)
 
 /mob/living/basic/illusion/ninja_decoy/proc/is_allied_mob(mob/living/target)
 	return target == creator_ref?.resolve() || target == src || (target.mind && IS_SPACE_NINJA(target)) || target.has_faction(ROLE_NINJA)
@@ -1374,10 +1376,19 @@
 	else
 		walk(src, creator.dir, 3)
 
+/mob/living/basic/illusion/ninja_decoy/Destroy()
+	if(detonate_timer)
+		deltimer(detonate_timer)
+		detonate_timer = null
+	return ..()
+
 /mob/living/basic/illusion/ninja_decoy/proc/detonate()
 	if(detonated || QDELETED(src))
 		return
 	detonated = TRUE
+	if(detonate_timer)
+		deltimer(detonate_timer)
+		detonate_timer = null
 	walk(src, 0)
 	var/turf/epicenter = get_turf(src)
 	if(epicenter)
@@ -1435,7 +1446,7 @@
 			continue
 		victim.adjust_confusion(2 SECONDS)
 		victim.adjust_eye_blur(3 SECONDS)
-	var/obj/item/mod/module/stealth/stealth_mod = locate() in mod?.modules
+	var/obj/item/mod/module/stealth/stealth_mod = locate(/obj/item/mod/module/stealth) in mod?.modules
 	if(stealth_mod)
 		stealth_mod.start_cooldown(0)
 		stealth_mod.update_clothing_slots()
@@ -1606,7 +1617,7 @@
 		balloon_alert(user, "fully recharged! ([charges]/[max_charges])")
 		to_chat(user, span_notice("Nanite matrix fully replenished with [radium_to_consume]u radium. ([charges]/[max_charges] charges)"))
 	else
-		balloon_alert(user, "recharged +[charges_to_restore] charge\s! ([charges]/[max_charges])")
+		balloon_alert(user, "recharged +[charges_to_restore] charge[charges_to_restore == 1 ? "" : "s"]! ([charges]/[max_charges])")
 		to_chat(user, span_notice("Nanite matrix partially replenished with [radium_to_consume]u radium. ([charges]/[max_charges] charges)"))
 	return COMPONENT_NO_AFTERATTACK
 
