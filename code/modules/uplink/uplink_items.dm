@@ -172,9 +172,9 @@
 
 
 	if(uplink_item_flags & SYNDIE_TRIPS_CONTRABAND) // Ignore things that shouldn't be detectable as contraband on the station.
-		ADD_TRAIT(spawned_item, TRAIT_CONTRABAND, INNATE_TRAIT)
+		ADD_TRAIT(spawned_item, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 		for(var/obj/contained as anything in spawned_item.get_all_contents())
-			ADD_TRAIT(contained, TRAIT_CONTRABAND, INNATE_TRAIT)
+			ADD_TRAIT(contained, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 	var/mob/living/carbon/human/human_user = user
 	if(istype(human_user) && isitem(spawned_item) && human_user.put_in_hands(spawned_item))
 		to_chat(human_user, span_boldnotice("[spawned_item] materializes into your hands!"))
@@ -188,9 +188,9 @@
 /datum/uplink_item/proc/spawn_item_for_generic_use(mob/user)
 	var/atom/movable/created = new item(user.loc)
 	if(uplink_item_flags & SYNDIE_TRIPS_CONTRABAND) // Things that shouldn't be detectable as contraband on the station.
-		ADD_TRAIT(created, TRAIT_CONTRABAND, INNATE_TRAIT)
+		ADD_TRAIT(created, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 		for(var/obj/contained as anything in created.get_all_contents())
-			ADD_TRAIT(contained, TRAIT_CONTRABAND, INNATE_TRAIT)
+			ADD_TRAIT(contained, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 
 	if(isgun(created))
 		replace_pin(created)

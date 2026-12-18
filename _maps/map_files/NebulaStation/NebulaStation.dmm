@@ -1,4 +1,11 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aaa" = (
+/obj/machinery/computer/order_console/security,
+/obj/machinery/airalarm/directional/north,
+/obj/effect/turf_decal/trimline/red/filled/corner,
+/obj/effect/turf_decal/siding/thinplating_new/dark/corner,
+/turf/open/floor/iron/dark,
+/area/station/security/office)
 "aab" = (
 /obj/machinery/computer/atmos_control/air_tank{
 	dir = 1
@@ -202843,7 +202850,7 @@ suG
 tvw
 suG
 suG
-rNU
+aaa
 uqO
 plL
 vTY

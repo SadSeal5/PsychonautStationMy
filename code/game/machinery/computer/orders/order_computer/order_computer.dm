@@ -205,11 +205,7 @@ GLOBAL_LIST_EMPTY(order_console_products)
 				var/purchase_path = item.get_purchased_item(living_user, used_id_card)
 				for(var/amt in 1 to grocery_list[item])//every order amount
 					ordered_paths += purchase_path
-			podspawn(list(
-				"target" = get_turf(living_user),
-				"style" = /datum/pod_style/advanced,
-				"spawn" = ordered_paths,
-			))
+			deliver_express(living_user, ordered_paths)
 			grocery_list.Cut()
 	return TRUE
 
@@ -239,6 +235,19 @@ GLOBAL_LIST_EMPTY(order_console_products)
  */
 /obj/machinery/computer/order_console/proc/subtract_points(final_cost, obj/item/card/id/card)
 	return card.registered_account.adjust_money(-final_cost, "[name]: Purchase")
+
+/**
+ * Delivers an express order, by default with a drop pod on the purchaser.
+ * Args:
+ * purchaser - The mob who made this purchase
+ * ordered_paths - List of typepaths to deliver, one entry per item
+ */
+/obj/machinery/computer/order_console/proc/deliver_express(mob/living/purchaser, list/ordered_paths)
+	podspawn(list(
+		"target" = get_turf(purchaser),
+		"style" = /datum/pod_style/advanced,
+		"spawn" = ordered_paths,
+	))
 
 /**
  * start of the shipment of your order

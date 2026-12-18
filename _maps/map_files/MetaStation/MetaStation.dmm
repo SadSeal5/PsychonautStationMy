@@ -27,6 +27,11 @@
 /obj/effect/landmark/start/hangover,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/command)
+"aae" = (
+/obj/machinery/computer/order_console/security,
+/obj/effect/turf_decal/tile/red,
+/turf/open/floor/iron,
+/area/station/security/office)
 "aag" = (
 /turf/closed/wall,
 /area/station/commons/fitness)
@@ -101177,7 +101182,7 @@ mcu
 sQz
 ope
 kYg
-vGt
+aae
 fYb
 mYX
 aEj

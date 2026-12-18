@@ -348,3 +348,9 @@
 
 /// Trait from a MODsuit theme
 #define MOD_THEME_TRAIT "mod_theme_trait"
+
+/// Contraband trait source for gear that came from an antagonist (uplinks, spellbooks, cult and heretic powers). Worth the most at the contraband intake console.
+#define ANTAGONIST_GEAR_TRAIT "antagonist_gear"
+
+/// Contraband trait source for illegal goods bought from a black market.
+#define BLACK_MARKET_TRAIT "black_market"

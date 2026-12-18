@@ -685,6 +685,11 @@
 	name = "Golem Ship Equipment Vendor Console"
 	build_path = /obj/machinery/computer/order_console/mining/golem
 
+/obj/item/circuitboard/computer/order_console/security
+	name = "Contraband Intake Console"
+	greyscale_colors = CIRCUIT_COLOR_SECURITY
+	build_path = /obj/machinery/computer/order_console/security
+
 /obj/item/circuitboard/computer/order_console/bitrunning
 	name = "Bitrunning Vendor Console"
 	build_path = /obj/machinery/computer/order_console/bitrunning

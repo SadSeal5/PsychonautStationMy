@@ -122,7 +122,7 @@ Striking a noncultist, however, will tear their flesh."}
 	alt_continuous = string_list(alt_continuous)
 	alt_simple = string_list(alt_simple)
 	AddComponent(/datum/component/alternative_sharpness, SHARP_POINTY, alt_continuous, alt_simple, -5)
-	ADD_TRAIT(src, TRAIT_CONTRABAND, INNATE_TRAIT)
+	ADD_TRAIT(src, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 
 /obj/item/melee/cultblade/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK, damage_type = BRUTE)
 	if(attack_type == OVERWHELMING_ATTACK)
@@ -591,7 +591,7 @@ Striking a noncultist, however, will tear their flesh."}
 
 /obj/item/reagent_containers/cup/beaker/unholywater/Initialize(mapload)
 	. = ..()
-	ADD_TRAIT(src, TRAIT_CONTRABAND, INNATE_TRAIT)
+	ADD_TRAIT(src, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 
 ///if the max number of shuttle curses are used within this duration, the entire cult gets an achievement
 #define SHUTTLE_CURSE_OMFG_TIMESPAN (10 SECONDS)

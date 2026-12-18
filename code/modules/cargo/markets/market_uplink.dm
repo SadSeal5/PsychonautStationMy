@@ -160,7 +160,7 @@
 
 /obj/item/market_uplink/blackmarket/Initialize(mapload)
 	. = ..()
-	ADD_TRAIT(src, TRAIT_CONTRABAND, INNATE_TRAIT)
+	ADD_TRAIT(src, TRAIT_CONTRABAND, BLACK_MARKET_TRAIT)
 
 /datum/crafting_recipe/radio_containing/blackmarket_uplink
 	name = "Black Market Uplink"

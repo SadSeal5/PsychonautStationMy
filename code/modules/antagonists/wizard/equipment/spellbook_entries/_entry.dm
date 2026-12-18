@@ -216,9 +216,9 @@
 		SSblackbox.record_feedback("tally", "wizard_spell_learned", 1, name)
 		log_purchase(user.key)
 
-	ADD_TRAIT(spawned_path, TRAIT_CONTRABAND, INNATE_TRAIT)
+	ADD_TRAIT(spawned_path, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 	for(var/obj/contained as anything in spawned_path.contents)
-		ADD_TRAIT(contained, TRAIT_CONTRABAND, INNATE_TRAIT)
+		ADD_TRAIT(contained, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
 
 	try_equip_item(user, spawned_path)
 	return spawned_path

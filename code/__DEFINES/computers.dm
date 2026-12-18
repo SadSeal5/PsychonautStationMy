@@ -11,6 +11,10 @@
 #define CATEGORY_BEPIS "Bepis Tech"
 #define CATEGORY_BITRUNNING_FLAIR "Misc"
 #define CATEGORY_BITRUNNING_TECH "Tech"
+#define CATEGORY_SECURITY_NONLETHAL "Non-Lethal"
+#define CATEGORY_SECURITY_ARMOR "Armor"
+#define CATEGORY_SECURITY_UTILITY "Utility"
+#define CATEGORY_SECURITY_LETHAL "Lethal"
 
 ///Helper macro for record computers' preview views, used to ensure consistency in all use cases.
 #define USER_PREVIEW_ASSIGNED_VIEW(user_ckey) "preview_[user_ckey]_[REF(src)]_records"

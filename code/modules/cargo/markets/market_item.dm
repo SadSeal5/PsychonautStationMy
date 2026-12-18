@@ -165,4 +165,4 @@
  */
 /datum/market_purchase/proc/post_purchase_effects(atom/spawned_item)
 	if(!legallity && isobj(spawned_item))
-		ADD_TRAIT(spawned_item, TRAIT_CONTRABAND, INNATE_TRAIT)
+		ADD_TRAIT(spawned_item, TRAIT_CONTRABAND, BLACK_MARKET_TRAIT)

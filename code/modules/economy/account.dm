@@ -11,6 +11,10 @@
 	var/mining_points = 0
 	/// Points for bit runner's vendor. Awarded for completing virtual domains.
 	var/bitrunning_points = 0
+	/// Security coins held by the account. Earned by turning in contraband at a contraband intake console, spent there on security gear.
+	var/security_points = 0
+	/// Total security coins earned this shift, used for the per-shift earning cap.
+	var/security_points_earned = 0
 	///Debt. If higher than 0, A portion of the credits is earned (or the whole debt, whichever is lower) will go toward paying it off.
 	var/account_debt = 0
 	///If there are things effecting how much income a player will get, it's reflected here 1 is standard for humans.

@@ -2,6 +2,19 @@
 "aaa" = (
 /turf/open/space/basic,
 /area/space)
+"aab" = (
+/obj/machinery/computer/order_console/security{
+	dir = 8
+	},
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 8
+	},
+/obj/machinery/newscaster/directional/east,
+/obj/effect/turf_decal/tile/neutral/half/contrasted{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/station/security/lockers)
 "aac" = (
 /obj/structure/cable,
 /obj/machinery/power/smes/full,
@@ -100704,7 +100717,7 @@ sFF
 war
 rhd
 lbD
-xfn
+aab
 kbV
 vvB
 wHQ
