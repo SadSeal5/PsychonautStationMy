@@ -670,6 +670,7 @@
 					else
 						user.add_mood_event("saved_life", /datum/mood_event/saved_life)
 					log_combat(user, H, "revived", defib)
+					CREW_DUTY_EVENT(user, CREW_DUTY_EVENT_REVIVED, H)
 				do_success()
 				return
 			else if (!H.get_organ_by_type(/obj/item/organ/heart))

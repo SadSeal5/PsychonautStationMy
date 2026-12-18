@@ -163,6 +163,7 @@
 #include "container_sanity.dm"
 #include "crafting.dm"
 #include "crayons.dm"
+#include "crew_duties.dm"
 #include "create_and_destroy.dm"
 #include "damp_rag.dm"
 #include "dcs_check_list_arguments.dm"

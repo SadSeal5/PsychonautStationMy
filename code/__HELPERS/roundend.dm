@@ -350,6 +350,8 @@ GLOBAL_LIST_INIT(achievements_unlocked, list())
 	parts += medal_report()
 	//Station Goals
 	parts += goal_report()
+	//Crew duties
+	parts += SScrew_duties.get_roundend_report()
 	//Economy & Money
 	parts += market_report()
 	//Player Achievements

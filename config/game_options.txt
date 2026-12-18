@@ -91,6 +91,10 @@ STATION_GOAL_BUDGET 1
 ## Roundstart command report and greendshift announcements are unaffected.
 ROUNDSTART_BLUE_ALERT 1
 
+## If TRUE / 1, crew members get a small job based duty when they spawn (e.g. janitors keeping medbay free of blood).
+## Crew who complete theirs are thanked by name in the round end report.
+CREW_DUTIES_ENABLED 1
+
 ## GAME MODES ###
 
 ## Uncomment to not send a roundstart intercept report.

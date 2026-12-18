@@ -260,6 +260,9 @@
 		product_name = parent.myseed.plantname
 	if(product_count >= 1)
 		SSblackbox.record_feedback("tally", "food_harvested", product_count, product_name)
+	if(user)
+		for(var/obj/item/harvested_product as anything in result)
+			CREW_DUTY_EVENT(user, CREW_DUTY_EVENT_HARVESTED, harvested_product)
 	parent.update_tray(user, product_count)
 
 	return result

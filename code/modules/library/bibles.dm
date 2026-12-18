@@ -272,6 +272,8 @@ GLOBAL_LIST_INIT(bibleitemstates, list(
 		var/bless_result = bless(target_mob, user)
 		if (bless_result != BLESSING_FAILED)
 			SEND_SIGNAL(target_mob, COMSIG_LIVING_BLESSED, user, src, bless_result)
+			if(bless_result == BLESSING_SUCCESS)
+				CREW_DUTY_EVENT(user, CREW_DUTY_EVENT_BLESSED, target_mob)
 			return
 
 	if(ishuman(target_mob))

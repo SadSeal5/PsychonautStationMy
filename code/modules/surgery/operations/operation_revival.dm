@@ -94,6 +94,7 @@
 	if(HAS_MIND_TRAIT(surgeon, TRAIT_MORBID)) // Contrary to their typical hatred of resurrection, it wouldn't be very thematic if morbid people didn't love playing god
 		surgeon.add_mood_event("morbid_revival_success", /datum/mood_event/morbid_revival_success)
 	patient.adjust_organ_loss(ORGAN_SLOT_BRAIN, 15, 180)
+	CREW_DUTY_EVENT(surgeon, CREW_DUTY_EVENT_REVIVED, patient)
 
 /// Called when revival fails
 /datum/surgery_operation/basic/revival/proc/on_no_revive(mob/living/surgeon, mob/living/patient)

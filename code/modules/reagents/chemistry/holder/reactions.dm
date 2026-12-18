@@ -88,6 +88,8 @@
 			if((reaction.reaction_flags & REACTION_INSTANT) || (flags & REAGENT_HOLDER_INSTANT_REACT) || !length(reaction.results)) //If we have instant reactions, we process them here
 				instant_react(reaction)
 				.++
+				if(GLOB.crew_duty_reaction_listeners)
+					credit_crew_duty_reaction(reaction)
 			else
 				var/datum/equilibrium/equilibrium = new (reaction, src) //Otherwise we add them to the processing list.
 				if(equilibrium.to_delete)//failed startup checks
@@ -97,6 +99,8 @@
 					is_reacting = TRUE//Prevent any on_reaction() procs from infinite looping
 					reaction.on_reaction(src, equilibrium, equilibrium.multiplier)
 					equilibrium.react_timestep(1)//Get an initial
+					if(GLOB.crew_duty_reaction_listeners)
+						credit_crew_duty_reaction(reaction)
 
 	if(LAZYLEN(reaction_list))
 		is_reacting = TRUE //We've entered the reaction phase - this is set here so any reagent handling called in on_reaction() doesn't cause infinite loops

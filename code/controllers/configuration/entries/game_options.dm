@@ -181,6 +181,10 @@
 /datum/config_entry/flag/roundstart_blue_alert
 	default = TRUE
 
+/// Whether crew members get a job based crew duty when they spawn, see code/modules/crew_duties
+/datum/config_entry/flag/crew_duties_enabled
+	default = TRUE
+
 /datum/config_entry/flag/revival_pod_plants
 
 /datum/config_entry/number/revival_brain_life
