@@ -74,7 +74,7 @@ GLOBAL_LIST_INIT(guardian_radial_images, setup_guardian_radial())
 	if(length(guardians) && !allow_multiple)
 		balloon_alert(user, "already have one!")
 		return
-	if(IS_CHANGELING(user) && !allow_changeling)
+	if((IS_CHANGELING(user) && !allow_changeling) || HAS_TRAIT(user, TRAIT_VAMPIRE))
 		to_chat(user, ling_failure)
 		return
 	if(used)
@@ -107,6 +107,12 @@ GLOBAL_LIST_INIT(guardian_radial_images, setup_guardian_radial())
 	)
 
 	if(was_refunded)
+		return
+
+	// They may have become a vampire while the poll was running
+	if(HAS_TRAIT(user, TRAIT_VAMPIRE))
+		to_chat(user, ling_failure)
+		used = FALSE
 		return
 
 	if(chosen_one)

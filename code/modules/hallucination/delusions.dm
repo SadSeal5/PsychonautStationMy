@@ -70,6 +70,29 @@
 	RegisterSignal(hallucinator, COMSIG_MOB_REQUESTING_SCREENTIP_NAME_FROM_USER, PROC_REF(screentip_name_override))
 	RegisterSignal(hallucinator, COMSIG_LIVING_PERCEIVE_EXAMINE_NAME, PROC_REF(examine_name_override))
 
+	var/list/mob/living/carbon/human/funny_looking_mobs = get_delusion_targets()
+
+	for(var/mob/living/carbon/human/found_human as anything in funny_looking_mobs)
+		var/image/funny_image = make_delusion_image(found_human)
+		if(found_human != hallucinator)
+			RegisterSignal(found_human, COMSIG_QDELETING, PROC_REF(on_mob_delete))
+		RegisterSignal(found_human, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_change))
+		// ensures the delusion image's lighting updates if the mob's lighting changes
+		RegisterSignal(found_human, COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED, PROC_REF(on_mob_light_add))
+		RegisterSignal(found_human, COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED, PROC_REF(on_mob_light_remove))
+		LAZYSET(delusions, found_human, funny_image)
+		hallucinator.client.images |= funny_image
+
+	if(play_wabbajack)
+		to_chat(hallucinator, span_hear("...wabbajack...wabbajack..."))
+		hallucinator.playsound_local(get_turf(hallucinator), 'sound/effects/magic/staff_change.ogg', 50, TRUE)
+
+	if(duration > 0)
+		QDEL_IN(src, duration)
+	return TRUE
+
+/// Returns the humans whose appearances this delusion replaces.
+/datum/hallucination/delusion/proc/get_delusion_targets()
 	var/list/mob/living/carbon/human/funny_looking_mobs = list()
 
 	// The delusion includes others - all humans
@@ -90,24 +113,7 @@
 				continue
 			funny_looking_mobs -= nearby_human
 
-	for(var/mob/living/carbon/human/found_human as anything in funny_looking_mobs)
-		var/image/funny_image = make_delusion_image(found_human)
-		if(found_human != hallucinator)
-			RegisterSignal(found_human, COMSIG_QDELETING, PROC_REF(on_mob_delete))
-		RegisterSignal(found_human, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_change))
-		// ensures the delusion image's lighting updates if the mob's lighting changes
-		RegisterSignal(found_human, COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED, PROC_REF(on_mob_light_add))
-		RegisterSignal(found_human, COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED, PROC_REF(on_mob_light_remove))
-		LAZYSET(delusions, found_human, funny_image)
-		hallucinator.client.images |= funny_image
-
-	if(play_wabbajack)
-		to_chat(hallucinator, span_hear("...wabbajack...wabbajack..."))
-		hallucinator.playsound_local(get_turf(hallucinator), 'sound/effects/magic/staff_change.ogg', 50, TRUE)
-
-	if(duration > 0)
-		QDEL_IN(src, duration)
-	return TRUE
+	return funny_looking_mobs
 
 /datum/hallucination/delusion/proc/make_delusion_image(mob/over_who)
 	var/image/funny_image

@@ -11,6 +11,9 @@
 		CRASH("Someone attempted to learn [type], which did not have a martial arts set.")
 	if(!isliving(user))
 		return FALSE
+	if(HAS_TRAIT(user, TRAIT_VAMPIRE))
+		to_chat(user, span_warning("Your vampiric powers prevent you from learning this martial art!"))
+		return FALSE
 	if(locate(martial) in user.martial_arts)
 		to_chat(user, span_warning("You already know [martial_name]!"))
 		return FALSE
