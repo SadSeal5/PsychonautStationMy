@@ -150,10 +150,12 @@
 	cast_vampire_spell(vampire, /datum/action/cooldown/spell/vampire_vamp_claws, bloodsucker)
 	TEST_ASSERT(istype(bloodsucker.get_active_held_item(), /obj/item/vamp_claws), "Vampiric claws were not put in the vampire's hands.")
 
-/// Casts one spell of the vampire without its checks or cooldown.
+/// Casts one spell of the vampire without its cost or cooldown. Pointed spells must accept the target.
 /datum/unit_test/vampire_spells/proc/cast_vampire_spell(datum/antagonist/vampire/vampire, spell_type, atom/target)
 	var/datum/action/cooldown/spell/spell = vampire.get_ability(spell_type)
 	if(isnull(spell))
 		TEST_FAIL("The ancient vampire does not have [spell_type].")
 		return
+	if(istype(spell, /datum/action/cooldown/spell/pointed))
+		TEST_ASSERT(spell.is_valid_target(target), "[spell_type] does not accept [target] as a target.")
 	spell.cast(target)
