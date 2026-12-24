@@ -29,6 +29,15 @@
 	owner = null
 	return ..()
 
+/// Ties this passive to a mob. The antag datum outlives its mob, so the reference has to be dropped when the mob is deleted.
+/datum/vampire_passive/proc/set_owner(mob/living/new_owner)
+	owner = new_owner
+	RegisterSignal(owner, COMSIG_QDELETING, PROC_REF(clear_owner))
+
+/datum/vampire_passive/proc/clear_owner(datum/source)
+	SIGNAL_HANDLER
+	owner = null
+
 /datum/vampire_passive/proc/on_apply(datum/antagonist/vampire/V)
 	owner.update_sight() // Life updates conditionally, so vision passives must force an update when granted.
 	return

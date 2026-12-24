@@ -185,7 +185,7 @@
 		spell.GetComponent(/datum/component/vampire_ability)?.set_vampire(src)
 	else if(istype(power, /datum/vampire_passive))
 		var/datum/vampire_passive/passive = power
-		passive.owner = owner.current
+		passive.set_owner(owner.current)
 		passive.on_apply(src)
 
 	if(announce)
