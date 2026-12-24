@@ -207,7 +207,9 @@
 		powers -= ability
 		if(istype(ability, /datum/action))
 			var/datum/action/action = ability
-			action.Remove(action.owner)
+			// A deleted body has already taken its spells off.
+			if(action.owner)
+				action.Remove(action.owner)
 		qdel(ability)
 		if(owner?.current)
 			owner.current.update_sight()
