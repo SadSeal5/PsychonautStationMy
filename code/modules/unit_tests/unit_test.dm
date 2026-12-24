@@ -286,6 +286,8 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 		/obj/effect/bug_moving,
 		//Single use case holder atom requiring a user
 		/atom/movable/looking_holder,
+		//Relies on the existence of a power transmission laser
+		/obj/effect/transmission_beam,
 		//Should not exist outside of holders
 		/obj/effect/decal/cleanable/blood/trail,
 		//Should not exist outside of ethereals

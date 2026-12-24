@@ -289,6 +289,7 @@
 #include "plane_dupe_detector.dm"
 #include "plane_sanity.dm"
 #include "plantgrowth_tests.dm"
+#include "power_transmission_laser.dm"
 #include "preference_species.dm"
 #include "preferences.dm"
 #include "projectiles.dm"

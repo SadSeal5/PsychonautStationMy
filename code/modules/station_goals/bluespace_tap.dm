@@ -161,8 +161,6 @@
 	)
 
 #define kW *1000
-#define MW kW *1000
-#define GW MW *1000
 
 /**
  * # Bluespace Harvester
@@ -444,5 +442,3 @@
 	Please document any and all extradimensional incursions. In case of imminent death, please leave said documentation in plain sight for clean-up teams to recover.</small></p>"}
 
 #undef kW
-#undef MW
-#undef GW
