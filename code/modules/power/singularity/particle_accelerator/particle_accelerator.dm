@@ -109,7 +109,7 @@
 					span_notice("You close the wire panel."))
 				construction_state = PA_CONSTRUCTION_COMPLETE
 		if(PA_CONSTRUCTION_UNSECURED)
-			return default_deconstruction_screwdriver(user, icon_state, icon_state, tool)
+			return default_deconstruction_screwdriver(user, tool)
 		else
 			return FALSE
 	update_icon()
@@ -130,7 +130,7 @@
 
 /obj/machinery/particle_accelerator/crowbar_act(mob/living/user, obj/item/tool)
 	if(construction_state == PA_CONSTRUCTION_UNSECURED)
-		return default_deconstruction_crowbar(tool)
+		return default_deconstruction_crowbar(user, tool)
 	else
 		return FALSE
 

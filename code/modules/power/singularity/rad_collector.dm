@@ -143,15 +143,15 @@
 	if(loaded_tank)
 		to_chat(user, span_warning("Remove the plasma tank first!"))
 	else
-		default_deconstruction_screwdriver(user, icon_state, icon_state, I)
+		default_deconstruction_screwdriver(user, I)
 	return TRUE
 
 /obj/machinery/power/energy_accumulator/rad_collector/crowbar_act(mob/living/user, obj/item/I)
 	if(loaded_tank)
 		eject()
 		return TRUE
-	if(default_deconstruction_crowbar(I))
-		return TRUE
+	if(panel_open)
+		return default_deconstruction_crowbar(user, I)
 	to_chat(user, span_warning("There is no tank loaded!"))
 	return TRUE
 
