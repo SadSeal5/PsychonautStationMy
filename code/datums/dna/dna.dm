@@ -402,6 +402,10 @@ GLOBAL_LIST_INIT(total_uf_len_by_block, populate_total_uf_len_by_block())
 	else
 		CRASH("set_species called with an invalid mrace [mrace]")
 
+	// The vampire antagonist can't exist in species without normal blood
+	if(HAS_TRAIT(src, TRAIT_VAMPIRE) && !new_race.is_vampire_compatible())
+		return
+
 	var/datum/species/old_species = dna.species
 	dna.species = new_race
 

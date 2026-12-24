@@ -247,6 +247,7 @@ GLOBAL_LIST_EMPTY(unconscious_appearances)
 	start_ticking()
 
 /datum/status_effect/incapacitating/sleeping/tick(seconds_between_ticks)
+	SEND_SIGNAL(owner, COMSIG_LIVING_STATUS_SLEEP_TICK, seconds_between_ticks)
 	if(owner.maxHealth)
 		var/health_ratio = owner.health / owner.maxHealth
 		var/sleep_quality = HEALING_SLEEP_DEFAULT

@@ -1,0 +1,3 @@
+growl3.ogg, howl.ogg, tajaranhiss.ogg, unathihiss.ogg and vampalert.ogg are taken from BandaStation (https://github.com/ss220club/BandaStation), commit 30abccdc5e, modular_bandastation/vampire/sound.
+Its README licenses all assets under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) unless otherwise indicated.
+The same goes for the vampire icons in icons/psychonaut: actions_vampire.dmi, actions_vampire_lair.dmi, vampire_antag.dmi, vampire_effects.dmi, vampire_rune.dmi, vampire_mist.dmi, seismic_stomp_effect.dmi and screen_hunger_vampire.dmi.

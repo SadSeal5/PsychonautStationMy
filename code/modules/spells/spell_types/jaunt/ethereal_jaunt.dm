@@ -98,7 +98,10 @@
 		playsound(found_exit, exit_jaunt_sound, 50, TRUE)
 
 	ADD_TRAIT(cast_on, TRAIT_IMMOBILIZED, REF(src))
+	begin_jaunt_exit(cast_on, holder, found_exit)
 
+/// Schedules the exit animation, after a safe exit turf is picked and the jaunter can no longer move.
+/datum/action/cooldown/spell/jaunt/ethereal_jaunt/proc/begin_jaunt_exit(mob/living/cast_on, obj/effect/dummy/phased_mob/spell_jaunt/holder, turf/found_exit)
 	if(2.5 SECONDS - jaunt_in_time <= 0)
 		do_jaunt_in(cast_on, holder, found_exit)
 	else
