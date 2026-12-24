@@ -62,8 +62,10 @@
 
 	name = initial(name)
 
-	// Special check for if you're trapped in a body you can't control because it's owned by a ling.
-	if(IS_CHANGELING(brain_owner) && !(movement_flags & NO_ID_TRANSFER))
+	// Special check for if you're trapped in a body you can't control because it's owned by a ling,
+	// or if you're a vampire and the body is of a species that can't be one.
+	var/trapped_vampire = brainmob?.mind?.has_antag_datum(/datum/antagonist/vampire) && !brain_owner.dna?.species?.is_vampire_compatible()
+	if((IS_CHANGELING(brain_owner) && !(movement_flags & NO_ID_TRANSFER)) || trapped_vampire)
 		if(brainmob && !IS_DEAD_OR_FAKING(brain_owner))
 			to_chat(brainmob, span_danger("You can't feel your body! You're still just a brain!"))
 		forceMove(brain_owner)

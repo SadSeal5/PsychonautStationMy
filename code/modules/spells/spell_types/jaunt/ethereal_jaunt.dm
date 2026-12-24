@@ -60,7 +60,7 @@
  * Unregisters and signals and places
  * the jaunter on the turf they will exit at.
  *
- * Calls do_jaunt_in:
+ * Calls begin_jaunt_exit, which calls do_jaunt_in:
  * - immediately, if jaunt_in_time >= 2.5 seconds
  * - 2.5 seconds - jaunt_in_time seconds otherwise
  */
@@ -98,7 +98,14 @@
 		playsound(found_exit, exit_jaunt_sound, 50, TRUE)
 
 	ADD_TRAIT(cast_on, TRAIT_IMMOBILIZED, REF(src))
+	begin_jaunt_exit(cast_on, holder, found_exit)
 
+/**
+ * Schedules the exit animation, once an exit turf was picked and the holder has stopped moving.
+ *
+ * Calls do_jaunt_in.
+ */
+/datum/action/cooldown/spell/jaunt/ethereal_jaunt/proc/begin_jaunt_exit(mob/living/cast_on, obj/effect/dummy/phased_mob/spell_jaunt/holder, turf/found_exit)
 	if(2.5 SECONDS - jaunt_in_time <= 0)
 		do_jaunt_in(cast_on, holder, found_exit)
 	else
