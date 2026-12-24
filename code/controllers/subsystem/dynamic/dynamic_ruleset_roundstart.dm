@@ -106,6 +106,31 @@
 /datum/dynamic_ruleset/roundstart/changeling/assign_role(datum/mind/candidate)
 	candidate.add_antag_datum(/datum/antagonist/changeling)
 
+/datum/dynamic_ruleset/roundstart/vampire
+	name = "Vampires"
+	config_tag = "Roundstart Vampire"
+	preview_antag_datum = /datum/antagonist/vampire
+	pref_flag = ROLE_VAMPIRE
+	weight = 10
+	min_pop = 3
+	max_antag_cap = list("denominator" = 24)
+	blacklisted_roles = list(JOB_CHAPLAIN, JOB_HEAD_OF_PERSONNEL)
+	track = EVENT_TRACK_MODERATE
+	tags = list(TAG_COMBAT, TAG_CREW_ANTAG)
+
+// Only species with "normal" blood are allowed to be vampires
+/datum/dynamic_ruleset/roundstart/vampire/is_valid_candidate(mob/candidate, client/candidate_client)
+	if(!..())
+		return FALSE
+
+	var/species_type = candidate_client.prefs.read_preference(/datum/preference/choiced/species)
+	var/datum/species/species = GLOB.species_prototypes[species_type]
+
+	return species.is_vampire_compatible()
+
+/datum/dynamic_ruleset/roundstart/vampire/assign_role(datum/mind/candidate)
+	candidate.add_antag_datum(/datum/antagonist/vampire)
+
 // Quick thing about this event, it turns out roundstart blood worms, despite being granted a host, are worse at antaggery in practice.
 // They have their static, so unlike blood worms who spawn in the middle of the round, they just kinda tend to do nothing. So having at least 2 is ideal.
 // This way, if one ends up being a fluke, the other can hopefully pick up the slack. It's a semi-rare event, so having a massive chance to just fizzle out isn't ideal.

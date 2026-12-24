@@ -1784,4 +1784,9 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 /// Mobs with this trait will appear as human to medical scanners even if they are not human
 #define TRAIT_HUMAN_DISGUISE "human_disguise"
 
+/// The mob is a vampire antagonist
+#define TRAIT_VAMPIRE "vampire"
+/// The mob is a vampire antagonist or one of their thralls, and is unaffected by vampire powers
+#define TRAIT_VAMPIRE_LIKE "vampire_like"
+
 // END TRAIT DEFINES

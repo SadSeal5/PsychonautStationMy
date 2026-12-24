@@ -708,6 +708,21 @@ tags = [
 	"alien",
 ]
 
+["Roundstart Vampire"]
+weight = 10
+min_pop = 3
+blacklisted_roles = ["Chaplain", "Head of Personnel"]
+min_antag_cap = 1
+max_antag_cap.denominator = 24
+repeatable_weight_decrease = 2
+repeatable = 1
+minimum_required_age = 0
+track = "moderate"
+tags = [
+	"combat",
+	"crew_antag",
+]
+
 ["Roundstart Blood Worm"]
 weight = 1
 min_pop = 10
