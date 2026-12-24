@@ -23,10 +23,10 @@
 	return ..()
 
 /obj/machinery/pokerchip_exchanger/attackby(obj/item/weapon, mob/living/user, params)
-	if(default_deconstruction_crowbar(weapon))
+	if(default_deconstruction_crowbar(user, weapon))
 		return TRUE
 
-	if(default_deconstruction_screwdriver(user, "[initial(icon_state)]_t", initial(icon_state), weapon))
+	if(default_deconstruction_screwdriver(user, weapon))
 		update_icon_state()
 		return TRUE
 

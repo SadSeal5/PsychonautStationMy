@@ -31,7 +31,7 @@
 	SIGNAL_HANDLER
 	source.visible_message(span_revenwarning("The revenant cackles as it escapes from [source]!"))
 	playsound(source.loc, 'sound/effects/chemistry/ahaha.ogg', 100, TRUE)
-	release_revenant(source, cause = "[parent] breaking")
+	release_revenant(cause = "[parent] breaking")
 
 /datum/component/revenant_prison/proc/on_dispersed()
 	SIGNAL_HANDLER

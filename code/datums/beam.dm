@@ -422,6 +422,7 @@
 	beam_type = /obj/effect/ebeam,
 	beam_color = null,
 	emissive = TRUE,
+	emissive_alpha = 255,
 	animate = TRUE,
 	override_origin_pixel_x = null,
 	override_origin_pixel_y = null,

@@ -116,14 +116,14 @@
 
 /// Update our health on the medical hud
 /datum/component/life_link/proc/update_med_hud_health(mob/living/mob_parent)
-	mob_parent.set_hud_image_state(HEALTH_HUD, "hud[RoundHealth(host)]")
+	mob_parent.set_hud_image_state(HEALTH_HUD, hud_state = "hud[RoundHealth(host)]")
 
 /// Update our vital status on the medical hud
 /datum/component/life_link/proc/update_med_hud_status(mob/living/mob_parent)
 	if(IS_DEAD_OR_FAKING(host))
-		mob_parent.set_hud_image_state(STATUS_HUD, "huddead")
+		mob_parent.set_hud_image_state(STATUS_HUD, hud_state = "huddead")
 	else
-		mob_parent.set_hud_image_state(STATUS_HUD, "hudhealthy")
+		mob_parent.set_hud_image_state(STATUS_HUD, hud_state = "hudhealthy")
 
 /// Called when our host dies, we should die too
 /datum/component/life_link/proc/on_host_died(mob/living/source, gibbed)
