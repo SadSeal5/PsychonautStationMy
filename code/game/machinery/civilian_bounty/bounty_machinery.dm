@@ -311,7 +311,7 @@
 		return FALSE
 
 	if(target)
-		if(holder_item && inserting_item.insert_id(target))
+		if(holder_item && inserting_item.insert_id(target, user))
 			playsound(src, 'sound/machines/terminal/terminal_insert_disc.ogg', 50, FALSE)
 		else
 			id_eject(user, target)

@@ -34,7 +34,7 @@
 
 /datum/exploration_event/simple/resource/fire(obj/item/exodrone/drone)
 	if(!action_enabled(drone)) //someone used it up or we lost the tool while we were looking at ui
-		end()
+		end(drone)
 		return
 	amount--
 	if(delay > 0)

@@ -57,7 +57,7 @@
 		return list(
 			"jatum\\id" = ref_id,
 			"type" = "/matrix",
-			"jatum\\new_arglist" = _jatum_serialize_value(json_decode(json_encode(value))), seen_references)
+			"jatum\\new_arglist" = _jatum_serialize_value(json_decode(json_encode(value)), seen_references))
 
 	if(istype(value, /savefile)) // Just store the path, rely on BYOND for the rest
 		var/savefile/save = value
@@ -81,10 +81,11 @@
 		var/list_contents = list()
 		for(var/key in value)
 			var/l_value
-			try
-				l_value = value[key]
-			catch
-				// Expected, indicates a flat list
+			if(!isnum(key)) // Numbers can't be keys, value[key] would read another entry of the list
+				try
+					l_value = value[key]
+				catch
+					// Expected, indicates a flat list
 
 			if(!isnull(l_value))
 				list_contents += list(list(

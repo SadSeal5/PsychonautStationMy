@@ -70,7 +70,7 @@
 /obj/structure/window/mech_melee_attack(obj/vehicle/sealed/mecha/mecha_attacker, mob/living/user)
 	if(!user.combat_mode)
 		return
-	if(!can_be_reached())
+	if(!can_be_reached(mecha_attacker))
 		return
 
 	mecha_attacker.do_attack_animation(src)

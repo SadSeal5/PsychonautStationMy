@@ -104,7 +104,7 @@
 	var/mob/living/carried_mob = riding_item.rider
 	if (user.combat_mode)
 		user.unbuckle_mob(carried_mob)
-		tablelimbsmash(user, carried_mob)
+		tablelimbsmash(user, carried_mob, table)
 		return ITEM_INTERACT_SUCCESS
 
 	var/tableplace_delay = 3.5 SECONDS

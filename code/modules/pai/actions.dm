@@ -19,7 +19,7 @@
 	. = ..()
 	if(!.)
 		return
-	pai_owner.ui_act()
+	pai_owner.ui_interact(pai_owner)
 
 /datum/action/innate/pai/shell
 	name = "Toggle Holoform"

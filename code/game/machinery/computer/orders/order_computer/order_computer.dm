@@ -164,7 +164,7 @@ GLOBAL_LIST_EMPTY(order_console_products)
 			if(!grocery_list.len || !COOLDOWN_FINISHED(src, order_cooldown))
 				return
 			if(forced_express)
-				return ui_act(action = "express")
+				return ui_act("express", params, ui, state)
 			//So miners cant spam buy crates for a very low price
 			if(get_total_cost() < CARGO_CRATE_VALUE)
 				return
