@@ -105,7 +105,7 @@
 		return
 	if(isnull(activator))
 		return
-	activator.attack_hand()
+	activator.attack_hand(user, modifiers)
 
 /obj/item/grenade/iedcasing/update_icon_state()
 	if(isnull(activator))

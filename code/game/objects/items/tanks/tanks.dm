@@ -416,11 +416,12 @@
 	if(tank_assembly)
 		tank_assembly.on_found(finder)
 
-/obj/item/tank/attack_hand() //also for mousetraps
+/obj/item/tank/attack_hand(mob/user, list/modifiers) //also for mousetraps
 	if(..())
 		return
-	if(tank_assembly)
-		tank_assembly.attack_hand()
+	// Not attack_hand() on the holder itself, that would pull it out of the tank and into our hands
+	for(var/obj/item/assembly/assembly as anything in tank_assembly?.assemblies)
+		assembly.attack_hand(user, modifiers)
 
 /obj/item/tank/attack_self(mob/user, modifiers)
 	if (tank_assembly)
@@ -437,10 +438,10 @@
 	if(tank_assembly)
 		tank_assembly.setDir(dir)
 
-/obj/item/tank/dropped()
+/obj/item/tank/dropped(mob/user, silent)
 	. = ..()
 	if(tank_assembly)
-		tank_assembly.dropped()
+		tank_assembly.dropped(user, silent)
 
 /obj/item/tank/IsSpecialAssembly()
 	return TRUE
