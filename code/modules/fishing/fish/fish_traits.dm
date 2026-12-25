@@ -673,7 +673,7 @@ GLOBAL_LIST_INIT(spontaneous_fish_traits, populate_spontaneous_fish_traits())
 
 /datum/fish_trait/anxiety/apply_to_fish(obj/item/fish/fish, initial = TRUE)
 	. = ..()
-	UnregisterSignal(fish, COMSIG_FISH_LIFE, PROC_REF(on_fish_life))
+	RegisterSignal(fish, COMSIG_FISH_LIFE, PROC_REF(on_fish_life))
 
 /datum/fish_trait/anxiety/remove_from_fish(obj/item/fish/fish)
 	. = ..()

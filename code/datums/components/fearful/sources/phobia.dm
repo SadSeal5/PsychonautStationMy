@@ -106,7 +106,7 @@
 
 	if(trigger_regex.Find(hearing_args[HEARING_RAW_MESSAGE]))
 		// To react AFTER the chat message
-		addtimer(CALLBACK(src, PROC_REF(freak_out), null, trigger_regex.group[2]), 1 SECONDS)
+		addtimer(CALLBACK(src, PROC_REF(freak_out), trigger_regex.group[2]), 1 SECONDS)
 		hearing_args[HEARING_RAW_MESSAGE] = trigger_regex.Replace(hearing_args[HEARING_RAW_MESSAGE], "[span_phobia("$2")]$3")
 
 /datum/terror_handler/phobia_source/proc/handle_speech(datum/source, list/speech_args)

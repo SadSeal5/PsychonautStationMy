@@ -94,7 +94,7 @@
 	for(var/radial_name in fishing_list)
 		var/datum/fish_source/source = fishing_list[radial_name]
 		var/mutable_appearance/appearance = mutable_appearance('icons/hud/radial_fishing.dmi', source.radial_state)
-		appearance.add_overlay('icons/hud/radial_fishing.dmi', "minus_sign")
+		appearance.add_overlay(mutable_appearance('icons/hud/radial_fishing.dmi', "minus_sign"))
 		choices[radial_name] = appearance
 
 	var/choice = show_radial_menu(user, src, choices, radius = 38, custom_check = CALLBACK(src, TYPE_PROC_REF(/atom, can_interact), user), tooltips = TRUE)
@@ -292,7 +292,7 @@
 		var/mutable_appearance/radial_icon = mutable_appearance('icons/hud/radial_fishing.dmi', source.radial_state)
 		if(!istype(source, /datum/fish_source/portal))
 			//a little star on the top-left to distinguishs them from standard portals.
-			radial_icon.add_overlay('icons/hud/radial_fishing.dmi', "linked_source")
+			radial_icon.add_overlay(mutable_appearance('icons/hud/radial_fishing.dmi', "linked_source"))
 		choices[radial_name] = radial_icon
 
 	var/choice = show_radial_menu(user, src, choices, radius = 38, custom_check = CALLBACK(src, TYPE_PROC_REF(/atom, can_interact), user), tooltips = TRUE)
