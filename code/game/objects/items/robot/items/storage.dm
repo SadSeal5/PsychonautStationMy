@@ -305,12 +305,11 @@ GAME_VERB(/obj/item/borg/apparatus, verb_dropHeld, "Drop", null)
 	if(stored)
 		stored.pixel_w = -3
 		stored.pixel_z = 0
-		if(!istype(stored, /obj/item/circuitboard))
-			arm.icon_state = "borg_hardware_apparatus_arm2"
-		else if(istype(stored, /obj/item/circuitboard || /obj/item/stock_parts/power_store))
+		if(istype(stored, /obj/item/circuitboard) || istype(stored, /obj/item/stock_parts/power_store))
 			stored.pixel_w = -5
 			stored.pixel_z = 2
-			arm.icon_state = "borg_hardware_apparatus_arm1"
+		else
+			arm.icon_state = "borg_hardware_apparatus_arm2"
 		var/mutable_appearance/stored_copy = new /mutable_appearance(stored)
 		stored_copy.layer = FLOAT_LAYER
 		stored_copy.plane = FLOAT_PLANE

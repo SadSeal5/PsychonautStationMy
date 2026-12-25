@@ -314,14 +314,13 @@ GLOBAL_LIST_INIT(canvas_dimensions, init_canvas_dimensions())
 					curator.adjust_money(curator_cut, "Painting: Patronage cut")
 					curator.bank_card_talk("Cut on patronage received, account now holds [curator.account_balance] [MONEY_SYMBOL].")
 
-	if(istype(loc, /obj/structure/sign/painting))
-		var/obj/structure/sign/painting/frame = loc
-		frame.remove_art_element(painting_metadata.credit_value)
-		frame.add_art_element(offer_amount)
-
 	painting_metadata.patron_ckey = user.ckey
 	painting_metadata.patron_name = user.real_name
 	painting_metadata.credit_value = offer_amount
+	if(istype(loc, /obj/structure/sign/painting))
+		var/obj/structure/sign/painting/frame = loc
+		frame.remove_art_element(sniped_amount)
+		frame.add_art_element() // Reads the new credit value
 	last_patron = WEAKREF(user.mind)
 
 	to_chat(user, span_notice("Nanotrasen Trust Foundation thanks you for your contribution. You're now an official patron of this painting."))

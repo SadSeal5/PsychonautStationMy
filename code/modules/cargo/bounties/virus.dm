@@ -24,7 +24,7 @@
 		return FALSE
 	if(export.flags_1 & HOLOGRAM_1)
 		return FALSE
-	if(!istype(export, /obj/item/reagent_containers || !export.reagents || !export.reagents.reagent_list))
+	if(!istype(export, /obj/item/reagent_containers) || !export.reagents || !export.reagents.reagent_list)
 		return FALSE
 	for(var/datum/reagent/reagent as anything in export.reagents.reagent_list)
 		for(var/datum/disease/advance/virus in reagent.data?["viruses"])

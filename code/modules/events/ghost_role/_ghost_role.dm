@@ -22,9 +22,12 @@
  *
  * Pauses the event right as it begins, and waits for setup/polling to end.
  * If successful, continues running the rest of the event and notifies ghosts.
+ *
+ * Arguments:
+ * * retry_count - How many times we have already retried because spawn_role() was waiting for something.
  */
 
-/datum/round_event/ghost_role/proc/try_spawning()
+/datum/round_event/ghost_role/proc/try_spawning(retry_count = 0)
 	// The event does not run until the spawning has been attempted
 	// to prevent us from getting gc'd halfway through
 	processing = FALSE
@@ -34,16 +37,16 @@
 		cached_announcement_chance = announce_chance //only announce once we've finished the spawning loop.
 	announce_chance = (status == SUCCESSFUL_SPAWN ? cached_announcement_chance : 0)
 	if((status == WAITING_FOR_SOMETHING))
-		var/retry_count = 0
 		if(retry_count >= MAX_SPAWN_ATTEMPT)
 			message_admins("[role_name] event has exceeded maximum spawn attempts. Aborting and refunding.")
 			if(control && control.occurrences > 0) //Don't refund if it hasn't
 				control.occurrences--
+			kill()
 			return
 		var/waittime = 300 * (2**retry_count)
 		message_admins("The event will not spawn a [role_name] until certain \
 			conditions are met. Waiting [waittime/10]s and then retrying.")
-		addtimer(CALLBACK(src, PROC_REF(try_spawning), 0, ++retry_count), waittime)
+		addtimer(CALLBACK(src, PROC_REF(try_spawning), retry_count + 1), waittime)
 		return
 
 	if(!status)

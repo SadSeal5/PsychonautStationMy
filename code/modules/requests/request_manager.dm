@@ -115,10 +115,11 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
  * Arguments:
  * * requester - The client who is sending the request
  * * message - The URL of the song
+ * * credit - Text that credits the requester when the song is played, null if they don't want that
  */
 
-/datum/request_manager/proc/music_request(client/requester, message)
-	request_for_client(requester, REQUEST_INTERNET_SOUND, message)
+/datum/request_manager/proc/music_request(client/requester, message, credit)
+	request_for_client(requester, REQUEST_INTERNET_SOUND, message, credit)
 
 /**
  * Creates a request and registers the request with all necessary internal tracking lists
@@ -260,7 +261,7 @@ GLOBAL_DATUM_INIT(requests, /datum/request_manager, new)
 				to_chat(usr, "Request is not a valid URL.", confidential = TRUE)
 				return TRUE
 
-			web_sound(usr, request.message)
+			web_sound(usr, request.message, request.additional_information)
 			return TRUE
 
 /datum/request_manager/ui_data(mob/user)
