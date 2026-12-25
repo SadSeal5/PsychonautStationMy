@@ -109,14 +109,11 @@
 	. = front_id
 	front_id.forceMove(get_turf(src))
 
-/obj/item/storage/wallet/insert_id(obj/item/inserting_item)
+/obj/item/storage/wallet/insert_id(obj/item/inserting_item, mob/user)
 	var/obj/item/card/inserting_id = inserting_item.remove_id()
 	if(!inserting_id)
 		return FALSE
-	attackby(inserting_id)
-	if(inserting_id in contents)
-		return TRUE
-	return FALSE
+	return atom_storage.attempt_insert(inserting_id, user)
 
 /obj/item/storage/wallet/GetAccess()
 	if(LAZYLEN(combined_access))

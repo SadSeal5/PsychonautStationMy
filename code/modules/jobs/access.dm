@@ -63,5 +63,5 @@
 /obj/item/proc/remove_id()
 	return null
 
-/obj/item/proc/insert_id()
+/obj/item/proc/insert_id(obj/item/inserting_item, mob/user)
 	return FALSE

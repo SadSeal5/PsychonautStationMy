@@ -57,7 +57,7 @@
 	try_fall(occupant)
 
 /turf/open/cliff/zImpact(atom/movable/falling, levels, turf/prev_turf, flags)
-	. = ..(flags = flags | FALL_INTERCEPTED)
+	. = ..(falling, levels, prev_turf, flags | FALL_INTERCEPTED)
 
 /// Something landed on us
 /turf/open/cliff/proc/on_turf_movable_throw_landed(turf/turf, atom/movable/arrived)

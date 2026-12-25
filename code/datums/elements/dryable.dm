@@ -46,7 +46,7 @@
 		var/obj/item/stack/itemstack = dried_atom
 		for(var/i in 1 to itemstack.amount)
 			var/atom/movable/resulting_atom = new dry_result(source.loc)
-			apply_dried_status(resulting_atom, drying_user)
+			apply_dried_status(resulting_atom, drying_user, source)
 		qdel(source)
 		return
 

@@ -40,7 +40,7 @@ effective or pretty fucking useless.
 		to_chat(user, span_danger("The mind batterer has been burnt out!"))
 		return
 
-	log_combat(user, null, "knocked down people in the area", src)
+	user.log_message("knocked down people in the area with [src]", LOG_ATTACK, color="red")
 
 	for(var/mob/living/carbon/human/M in urange(10, user, 1))
 		if(prob(50))
