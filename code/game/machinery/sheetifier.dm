@@ -49,7 +49,7 @@
 	var/datum/material/last_inserted_material = id_inserted
 	var/mutable_appearance/processing_overlay = mutable_appearance(icon, "processing")
 	processing_overlay.color = last_inserted_material.color
-	flick_overlay_static(processing_overlay, src, 64)
+	flick_overlay_static(processing_overlay, 6.4 SECONDS)
 	addtimer(CALLBACK(src, PROC_REF(finish_processing)), 6.4 SECONDS)
 
 /obj/machinery/sheetifier/proc/finish_processing()

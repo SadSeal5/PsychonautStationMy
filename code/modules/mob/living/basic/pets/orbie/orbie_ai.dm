@@ -161,7 +161,7 @@
 	var/mob/living/living_pawn = controller.pawn
 	var/list/trick_sequence = controller.blackboard[BB_TRICK_SEQUENCE]
 	for(var/index in 1 to length(trick_sequence))
-		addtimer(CALLBACK(living_pawn, TYPE_PROC_REF(/mob, emote), trick_sequence[index], index * 0.5 SECONDS))
+		addtimer(CALLBACK(living_pawn, TYPE_PROC_REF(/mob, emote), trick_sequence[index]), index * 0.5 SECONDS)
 	finish_command(controller)
 	return TRUE
 
