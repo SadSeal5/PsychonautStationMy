@@ -256,7 +256,7 @@
 /obj/item/fish/pike/armored/get_fish_taste()
 	return list("raw fish" = 2.5, "metal" = 1)
 
-/obj/item/fish/pike/armored/get_fish_taste()
+/obj/item/fish/pike/armored/get_fish_taste_cooked()
 	return list("cooked fish" = 2.5, "metal" = 1)
 
 /obj/item/fish/pike/armored/get_force_rank()

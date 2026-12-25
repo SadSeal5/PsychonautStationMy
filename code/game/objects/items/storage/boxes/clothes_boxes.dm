@@ -318,7 +318,7 @@
 /obj/item/storage/box/wizard_kit/magusred
 	name = "Conjuration Wizard Cosplay Kit"
 
-/obj/item/storage/box/wizard_kit/yellow/PopulateContents()
+/obj/item/storage/box/wizard_kit/magusred/PopulateContents()
 	new /obj/item/clothing/head/wizard/magus(src)
 	new /obj/item/clothing/suit/wizrobe/magusred(src)
 	new /obj/item/clothing/shoes/sandal(src)
@@ -326,7 +326,7 @@
 /obj/item/storage/box/wizard_kit/magusblue
 	name = "Transmutation Wizard Cosplay Kit"
 
-/obj/item/storage/box/wizard_kit/yellow/PopulateContents()
+/obj/item/storage/box/wizard_kit/magusblue/PopulateContents()
 	new /obj/item/clothing/head/wizard/magus(src)
 	new /obj/item/clothing/suit/wizrobe/magusblue(src)
 	new /obj/item/clothing/shoes/sandal(src)

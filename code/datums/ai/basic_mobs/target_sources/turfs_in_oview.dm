@@ -12,7 +12,7 @@
 
 /datum/target_source/oview_land_turfs
 
-/datum/target_source/oview_water_turfs/collect_candidates(mob/living/pawn, datum/ai_controller/controller, range)
+/datum/target_source/oview_land_turfs/collect_candidates(mob/living/pawn, datum/ai_controller/controller, range)
 	. = ..()
 	var/list/candidates = list()
 	for(var/turf/open/potential_floor in oview(range, pawn))

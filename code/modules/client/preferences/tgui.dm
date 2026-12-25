@@ -49,7 +49,7 @@
 /datum/preference/choiced/tgui_layout/smartfridge
 	savefile_key = "tgui_layout_smartfridge"
 
-/datum/preference/choiced/tgui_layout/create_default_value()
+/datum/preference/choiced/tgui_layout/smartfridge/create_default_value()
 	return TGUI_LAYOUT_GRID
 
 /datum/preference/toggle/tgui_lock
