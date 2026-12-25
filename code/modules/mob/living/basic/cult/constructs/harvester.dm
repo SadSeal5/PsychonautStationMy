@@ -239,5 +239,5 @@
 	the_construct.seeking = TRUE
 
 // no real reason for most of this weird oldcode
-/datum/action/innate/seek_master/Activate()
+/datum/action/innate/seek_master/heretic/Activate()
 	return

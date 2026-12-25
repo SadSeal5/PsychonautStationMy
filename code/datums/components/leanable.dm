@@ -27,9 +27,6 @@
 		COMSIG_ATOM_DENSITY_CHANGED,
 	))
 
-/datum/component/leanable/UnregisterFromParent()
-	UnregisterSignal(parent, list(COMSIG_MOUSEDROPPED_ONTO, COMSIG_MOVABLE_MOVED))
-
 /datum/component/leanable/Destroy(force)
 	stop_leaning_leaners()
 	return ..()

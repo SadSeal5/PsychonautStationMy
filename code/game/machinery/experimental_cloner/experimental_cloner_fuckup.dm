@@ -148,8 +148,8 @@
 /datum/experimental_cloner_fuckup/psykerize
 	weight = CLONER_FAILURE_RARE
 
-/datum/experimental_cloner_fuckup/total_failure/post_emerged(mob/living/carbon/human/victim)
-	victim.slow_psykerize()
+/datum/experimental_cloner_fuckup/psykerize/post_emerged(mob/living/carbon/human/victim)
+	INVOKE_ASYNC(victim, TYPE_PROC_REF(/mob/living/carbon/human, slow_psykerize)) // sleeps, and the pod is waiting on us
 
 /// Just fuck me up
 /datum/experimental_cloner_fuckup/total_failure

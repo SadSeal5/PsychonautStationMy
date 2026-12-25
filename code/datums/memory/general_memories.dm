@@ -477,7 +477,7 @@
 		"the banner of Nanotrasen flying on the bridge of [station_name()] with [protagonist_name] proudly beside it",
 	)
 
-/datum/memory/revolution_rev_defeat/get_moods()
+/datum/memory/revolution_heads_victory/get_moods()
 	return list("[protagonist_name] [mood_verb] over the defeat of the revolution by the hands of Nanotrasen.")
 
 /// Watched someone receive a commendation medal

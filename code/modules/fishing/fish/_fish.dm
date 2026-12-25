@@ -313,9 +313,8 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 		return CONTEXTUAL_SCREENTIP_SET
 	return NONE
 
-/obj/item/fish/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(!istype(tool, /obj/item/clothing/neck/stethoscope))
-		return NONE
+/// Checks the health of the fish with a stethoscope.
+/obj/item/fish/proc/check_pulse(mob/living/user, obj/item/tool)
 	user.balloon_alert_to_viewers("checking pulse")
 	if(!do_after(user, 2.5 SECONDS, src))
 		return ITEM_INTERACT_FAILURE
@@ -534,6 +533,9 @@ GLOBAL_LIST_INIT(fish_compatible_fluid_types, list(
 	return ..()
 
 /obj/item/fish/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
+	if(istype(tool, /obj/item/clothing/neck/stethoscope))
+		return check_pulse(user, tool)
+
 	if(!istype(tool, /obj/item/reagent_containers/cup/fish_feed))
 		return NONE
 
