@@ -112,7 +112,7 @@
 		else
 			return ITEM_INTERACT_FAILURE
 	else if(isassembly(interacting_with))
-		if(try_attach_assembly(interacting_with))
+		if(try_attach_assembly(interacting_with, user))
 			return ITEM_INTERACT_SUCCESS
 		else
 			return ITEM_INTERACT_FAILURE
@@ -197,10 +197,10 @@
 	if(attached_device)
 		attached_device.holder_movement()
 
-/obj/item/transfer_valve/dropped()
+/obj/item/transfer_valve/dropped(mob/user, silent)
 	. = ..()
 	if(attached_device)
-		attached_device.dropped()
+		attached_device.dropped(user, silent)
 
 /obj/item/transfer_valve/on_found(mob/finder)
 	if(attached_device)
@@ -212,7 +212,7 @@
 	if(.)
 		return
 	if(attached_device)
-		attached_device.attack_hand()
+		attached_device.attack_hand(user, modifiers)
 
 /obj/item/transfer_valve/proc/process_activation(obj/item/D)
 	if(toggle)
