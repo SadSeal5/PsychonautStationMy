@@ -38,6 +38,16 @@
 	desc = "A high capacity power cell for batons and energy weapons."
 	cost_per_order = 15
 
+/datum/orderable_item/security_nonlethal/stingbang
+	purchase_path = /obj/item/grenade/stingbang
+	desc = "A stingbang grenade that blinds and pelts nearby targets with rubber stingballs."
+	cost_per_order = 15
+
+/datum/orderable_item/security_nonlethal/pepperball_mag
+	purchase_path = /obj/item/ammo_box/magazine/paintball/pepper
+	desc = "A spare 20-round magazine of condensed capsaicin pepperballs."
+	cost_per_order = 15
+
 /datum/orderable_item/security_nonlethal/beanbags
 	purchase_path = /obj/item/storage/box/beanbag
 	desc = "A box of less-lethal beanbag shotgun shells."
@@ -48,20 +58,75 @@
 	desc = "A box of less-lethal rubbershot shotgun shells."
 	cost_per_order = 20
 
+/datum/orderable_item/security_nonlethal/disabler
+	purchase_path = /obj/item/gun/energy/disabler
+	desc = "A non-lethal energy pistol that tires out its targets."
+	cost_per_order = 20
+
+/datum/orderable_item/security_nonlethal/smoothbore_disabler
+	purchase_path = /obj/item/gun/energy/disabler/smoothbore
+	desc = "A hand-cranked disabler pistol. Poor accuracy, heavy stamina punch."
+	cost_per_order = 25
+
+/datum/orderable_item/security_nonlethal/disabler_smg
+	purchase_path = /obj/item/gun/energy/disabler/smg
+	desc = "An automatic disabler with higher capacity and slightly weaker beams."
+	cost_per_order = 30
+
+/datum/orderable_item/security_nonlethal/stun_baton
+	purchase_path = /obj/item/melee/baton/security/loaded
+	desc = "A stun baton with a power cell already installed."
+	cost_per_order = 35
+
 /datum/orderable_item/security_nonlethal/teargas
 	purchase_path = /obj/item/storage/box/teargas
 	desc = "A box of tear gas grenades for riot control."
 	cost_per_order = 40
 
-/datum/orderable_item/security_nonlethal/stun_baton
-	purchase_path = /obj/item/melee/baton/security/loaded
-	desc = "A stun baton with a power cell already installed."
-	cost_per_order = 60
+/datum/orderable_item/security_nonlethal/cryo_tempgun
+	purchase_path = /obj/item/gun/energy/temperature/freeze
+	desc = "A cryogenic temperature gun that slows suspects by cooling them down."
+	cost_per_order = 50
 
-/datum/orderable_item/security_nonlethal/disabler
-	purchase_path = /obj/item/gun/energy/disabler
-	desc = "A non-lethal energy pistol that tires out its targets."
-	cost_per_order = 60
+/datum/orderable_item/security_nonlethal/boomerang
+	purchase_path = /obj/item/melee/baton/security/boomerang/loaded
+	desc = "An electrified boomerang that stuns on impact and returns to the thrower. Mind the catch."
+	cost_per_order = 65
+
+/datum/orderable_item/security_nonlethal/pepperball_gun
+	purchase_path = /obj/item/gun/ballistic/automatic/paintball/pepper
+	desc = "A marker that fires capsules of condensed capsaicin to disorient unprotected suspects."
+	cost_per_order = 70
+
+/datum/orderable_item/security_nonlethal/hybrid_taser
+	purchase_path = /obj/item/gun/energy/e_gun/advtaser
+	desc = "A dual-mode taser firing short-range wired electrodes and long-range disabler beams."
+	cost_per_order = 100
+
+/datum/orderable_item/security_nonlethal/energy_shotgun
+	purchase_path = /obj/item/gun/energy/laser/scatter/shotty
+	desc = "An energy shotgun with scattered disabler and electrode modes. Requires a mindshield implant."
+	cost_per_order = 100
+
+/datum/orderable_item/security_nonlethal/grenade_launcher
+	purchase_path = /obj/item/gun/grenadelauncher
+	desc = "A pneumatic launcher that holds up to three grenades for crowd control."
+	cost_per_order = 110
+
+/datum/orderable_item/security_nonlethal/electrostaff
+	purchase_path = /obj/item/melee/baton/security/electrostaff/loaded
+	desc = "A two-handed shock staff that can block incoming attacks while powered and wielded."
+	cost_per_order = 120
+
+/datum/orderable_item/security_nonlethal/dragnet
+	purchase_path = /obj/item/gun/energy/e_gun/dragnet
+	desc = "A translocation shotgun that scatters or snares suspects and warps them to a linked beacon."
+	cost_per_order = 130
+
+/datum/orderable_item/security_nonlethal/bounty_hook
+	purchase_path = /obj/item/gun/magic/hook/bounty
+	desc = "A non-lethal chain hook that reels fleeing suspects in and drains stamina."
+	cost_per_order = 150
 
 /datum/orderable_item/security_armor
 	category_index = CATEGORY_SECURITY_ARMOR
@@ -106,10 +171,25 @@
 	desc = "A shield that blocks melee attacks and thrown objects."
 	cost_per_order = 50
 
+/datum/orderable_item/security_armor/tele_shield
+	purchase_path = /obj/item/shield/riot/tele
+	desc = "A collapsible riot shield that folds down for easier storage."
+	cost_per_order = 45
+
+/datum/orderable_item/security_armor/strobe_shield
+	purchase_path = /obj/item/shield/riot/flash
+	desc = "A riot shield with a mounted flash that blinds attackers on block or activation."
+	cost_per_order = 60
+
 /datum/orderable_item/security_armor/ablative_vest
 	purchase_path = /obj/item/clothing/suit/armor/laserproof
 	desc = "A vest that reflects and absorbs laser fire."
 	cost_per_order = 80
+
+/datum/orderable_item/security_armor/nvg_helmet
+	purchase_path = /obj/item/clothing/head/helmet/toggleable/nvg
+	desc = "A tactical helmet with flip-down night vision goggles. Makes you flash-sensitive while lowered."
+	cost_per_order = 100
 
 /datum/orderable_item/security_utility
 	category_index = CATEGORY_SECURITY_UTILITY
@@ -129,6 +209,16 @@
 	desc = "A first aid kit for patching up officers and suspects alike."
 	cost_per_order = 20
 
+/datum/orderable_item/security_utility/c38_trac
+	purchase_path = /obj/item/ammo_box/speedloader/c38/trac
+	desc = "A .38 speedloader of tracking rounds that embed a locator implant on hit."
+	cost_per_order = 20
+
+/datum/orderable_item/security_utility/c38_iceblox
+	purchase_path = /obj/item/ammo_box/speedloader/c38/iceblox
+	desc = "A .38 speedloader of cryogenic rounds that chill struck targets."
+	cost_per_order = 20
+
 /datum/orderable_item/security_utility/hud_sunglasses
 	purchase_path = /obj/item/clothing/glasses/hud/security/sunglasses
 	desc = "Sunglasses with a security HUD built in."
@@ -138,6 +228,16 @@
 	purchase_path = /obj/item/clothing/gloves/tackler
 	desc = "Gloves that let you tackle suspects to the ground."
 	cost_per_order = 30
+
+/datum/orderable_item/security_utility/forensics_gloves
+	purchase_path = /obj/item/clothing/gloves/color/black/forensics
+	desc = "Detective gloves engineered to leave no fabric fibers behind at crime scenes."
+	cost_per_order = 40
+
+/datum/orderable_item/security_utility/dragnet_beacon
+	purchase_path = /obj/item/dragnet_beacon
+	desc = "A translocation beacon that sets the destination for linked DRAGnet snare rounds."
+	cost_per_order = 40
 
 /datum/orderable_item/security_utility/holobarrier
 	purchase_path = /obj/item/holosign_creator/security
@@ -159,10 +259,30 @@
 	desc = "A box of remotely triggered chemical implants."
 	cost_per_order = 40
 
+/datum/orderable_item/security_utility/rocket_gloves
+	purchase_path = /obj/item/clothing/gloves/tackler/rocket
+	desc = "High-risk, high-reward gloves that launch you across hallways into a tackle."
+	cost_per_order = 45
+
+/datum/orderable_item/security_utility/gorilla_gloves
+	purchase_path = /obj/item/clothing/gloves/tackler/combat
+	desc = "Reinforced fireproof combat gloves that improve tackle takedowns."
+	cost_per_order = 55
+
 /datum/orderable_item/security_utility/security_belt
 	purchase_path = /obj/item/storage/belt/security/full
 	desc = "A security belt filled with standard officer gear."
 	cost_per_order = 60
+
+/datum/orderable_item/security_utility/forcefield_projector
+	purchase_path = /obj/item/forcefield_projector
+	desc = "An experimental projector capable of deploying up to three remote energy barriers."
+	cost_per_order = 65
+
+/datum/orderable_item/security_utility/race_gloves
+	purchase_path = /obj/item/clothing/gloves/race
+	desc = "Finely tuned competition gloves that enable rapid double-tap shooting."
+	cost_per_order = 90
 
 /datum/orderable_item/security_utility/mindshield_implants
 	purchase_path = /obj/item/storage/lockbox/loyalty
@@ -206,3 +326,8 @@
 	purchase_path = /obj/item/gun/ballistic/automatic/wt550
 	desc = "A compact autorifle firing 4.6x30mm rounds."
 	cost_per_order = 150
+
+/datum/orderable_item/security_lethal/eg_14
+	purchase_path = /obj/item/gun/energy/eg_14
+	desc = "A prestigious energy revolver with disable and kill modes and improved balance."
+	cost_per_order = 180

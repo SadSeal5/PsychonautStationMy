@@ -62,6 +62,8 @@
 #define CALIBER_PEA "pea"
 /// The caliber used in the naval cannon
 #define CALIBER_40MM_SHELL "40MM_shell"
+/// The caliber used by paintball and pepperball markers
+#define CALIBER_PAINTBALL "paintball"
 
 /// For gunpoints, how many tiles around the target the shooter can roam without losing their shot
 #define GUNPOINT_SHOOTER_STRAY_RANGE 2

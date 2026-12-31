@@ -167,7 +167,7 @@
 				if(prob(12 * item_multiplier) && !LAZYACCESS(fibers, fibertext)) //Wearing a suit means less of the uniform exposed.
 					LAZYSET(fibers, fibertext, fibertext)
 		if(!(suspect.wear_suit.body_parts_covered & HANDS))
-			if(suspect.gloves)
+			if(suspect.gloves && !HAS_TRAIT(suspect, TRAIT_FIBERLESS_GLOVES))
 				fibertext = "Material from a pair of [suspect.gloves.name]."
 				if(prob(20 * item_multiplier) && !LAZYACCESS(fibers, fibertext))
 					LAZYSET(fibers, fibertext, fibertext)
@@ -175,11 +175,11 @@
 		fibertext = "Fibers from \a [suspect.w_uniform]."
 		if(prob(15 * item_multiplier) && !LAZYACCESS(fibers, fibertext))
 			LAZYSET(fibers, fibertext, fibertext)
-		if(suspect.gloves)
+		if(suspect.gloves && !HAS_TRAIT(suspect, TRAIT_FIBERLESS_GLOVES))
 			fibertext = "Material from a pair of [suspect.gloves.name]."
 			if(prob(20 * item_multiplier) && !LAZYACCESS(fibers, fibertext))
 				LAZYSET(fibers, fibertext, fibertext)
-	else if(suspect.gloves)
+	else if(suspect.gloves && !HAS_TRAIT(suspect, TRAIT_FIBERLESS_GLOVES))
 		fibertext = "Material from a pair of [suspect.gloves.name]."
 		if(prob(20 * item_multiplier) && !LAZYACCESS(fibers, fibertext))
 			LAZYSET(fibers, fibertext, fibertext)
