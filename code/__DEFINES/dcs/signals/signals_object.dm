@@ -314,6 +314,8 @@
 #define COMSIG_TRAITOR_ITEM_USED(type) "traitor_item_used_[type]"
 /// Called after an item is refunded
 #define COMSIG_ITEM_TC_REIMBURSED "item_tc_reimbursed"
+/// Called by the security contraband intake console to query an uplink item's base TC cost: (list/out_tc)
+#define COMSIG_SECURITY_COIN_GET_TC "security_coin_get_tc"
 
 // /obj/item/clothing signals
 

@@ -172,9 +172,16 @@
 
 
 	if(uplink_item_flags & SYNDIE_TRIPS_CONTRABAND) // Ignore things that shouldn't be detectable as contraband on the station.
+		var/base_tc_cost = initial(cost)
 		ADD_TRAIT(spawned_item, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
+		if(isitem(spawned_item) && base_tc_cost > 0)
+			spawned_item.AddElement(/datum/element/contraband_tc_value, base_tc_cost)
 		for(var/obj/contained as anything in spawned_item.get_all_contents())
+			if(contained == spawned_item)
+				continue
 			ADD_TRAIT(contained, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
+			if(isitem(contained))
+				contained.AddElement(/datum/element/contraband_tc_value, 0)
 	var/mob/living/carbon/human/human_user = user
 	if(istype(human_user) && isitem(spawned_item) && human_user.put_in_hands(spawned_item))
 		to_chat(human_user, span_boldnotice("[spawned_item] materializes into your hands!"))
@@ -188,9 +195,16 @@
 /datum/uplink_item/proc/spawn_item_for_generic_use(mob/user)
 	var/atom/movable/created = new item(user.loc)
 	if(uplink_item_flags & SYNDIE_TRIPS_CONTRABAND) // Things that shouldn't be detectable as contraband on the station.
+		var/base_tc_cost = initial(cost)
 		ADD_TRAIT(created, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
+		if(isitem(created) && base_tc_cost > 0)
+			created.AddElement(/datum/element/contraband_tc_value, base_tc_cost)
 		for(var/obj/contained as anything in created.get_all_contents())
+			if(contained == created)
+				continue
 			ADD_TRAIT(contained, TRAIT_CONTRABAND, ANTAGONIST_GEAR_TRAIT)
+			if(isitem(contained))
+				contained.AddElement(/datum/element/contraband_tc_value, 0)
 
 	if(isgun(created))
 		replace_pin(created)

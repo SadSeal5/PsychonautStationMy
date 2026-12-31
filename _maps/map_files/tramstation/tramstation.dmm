@@ -16,7 +16,7 @@
 /turf/open/misc/asteroid/airless,
 /area/station/asteroid)
 "aad" = (
-/obj/machinery/computer/order_console/security,
+/obj/machinery/computer/order_console/security/directional/north,
 /obj/effect/turf_decal/trimline/red/filled/line{
 	dir = 1
 	},

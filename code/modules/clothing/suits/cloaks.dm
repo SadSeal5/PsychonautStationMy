@@ -96,3 +96,17 @@
 	desc = "Worn by the wisest of veteran employees, this legendary cloak is only attainable by maintaining a living employment agreement with Nanotrasen for over <b>five thousand hours</b>. This status symbol represents a being is better than you in nearly every quantifiable way, simple as that."
 	icon_state = "playercloak"
 	element_type = /datum/element/skill_reward/veteran
+
+/obj/item/clothing/neck/cloak/sec_poncho
+	name = "security poncho"
+	desc = "A stylish black-and-red poncho woven from reinforced fabric."
+	icon = 'icons/psychonaut/obj/clothing/banda/neck.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/banda/neck.dmi'
+	icon_state = "security_poncho"
+
+/obj/item/clothing/neck/cloak/fancy_cloak
+	name = "fancy cloak"
+	desc = "A luxurious silk cloak with gold embroidery and a clasp set with a faded gemstone. A true antique."
+	icon = 'icons/psychonaut/obj/clothing/banda/neck.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/banda/neck.dmi'
+	icon_state = "fancy_cloak"

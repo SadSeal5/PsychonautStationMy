@@ -191,6 +191,121 @@
 	desc = "A tactical helmet with flip-down night vision goggles. Makes you flash-sensitive while lowered."
 	cost_per_order = 100
 
+/datum/orderable_item/security_armor/kite_shield
+	purchase_path = /obj/item/shield/kite
+	desc = "A sturdy medieval kite shield for stylish crowd control."
+	cost_per_order = 35
+
+/datum/orderable_item/security_armor/sec_poncho
+	purchase_path = /obj/item/clothing/neck/cloak/sec_poncho
+	desc = "A stylish black-and-red reinforced security poncho."
+	cost_per_order = 35
+
+/datum/orderable_item/security_armor/roman_shield
+	purchase_path = /obj/item/shield/roman
+	desc = "A Roman scutum shield bearing the mark of the legion."
+	cost_per_order = 40
+
+/datum/orderable_item/security_armor/roman_legionnaire_helmet
+	purchase_path = /obj/item/clothing/head/helmet/roman/legionnaire
+	desc = "A bronze legionnaire helmet topped with a bold red crest."
+	cost_per_order = 40
+
+/datum/orderable_item/security_armor/fancy_cloak
+	purchase_path = /obj/item/clothing/neck/cloak/fancy_cloak
+	desc = "An ornate antique silk cloak with gold embroidery."
+	cost_per_order = 40
+
+/datum/orderable_item/security_armor/knight_helmet_greyscale
+	purchase_path = /obj/item/clothing/head/helmet/knight/greyscale
+	desc = "A classic medieval knight helmet."
+	cost_per_order = 45
+
+/datum/orderable_item/security_armor/sec_bomber
+	purchase_path = /obj/item/clothing/suit/armor/vest/bomber
+	desc = "A toggleable black armored bomber jacket with a red security stripe."
+	cost_per_order = 45
+
+/datum/orderable_item/security_armor/knight_helmet_red
+	purchase_path = /obj/item/clothing/head/helmet/knight/red
+	desc = "A crimson medieval helmet matching security colors."
+	cost_per_order = 50
+
+/datum/orderable_item/security_armor/knight_helmet_blue
+	purchase_path = /obj/item/clothing/head/helmet/knight/blue
+	desc = "A cobalt medieval helmet for noble enforcers."
+	cost_per_order = 50
+
+/datum/orderable_item/security_armor/sec_coat
+	purchase_path = /obj/item/clothing/suit/armor/vest/coat
+	desc = "A reinforced security greatcoat combining protection and style."
+	cost_per_order = 50
+
+/datum/orderable_item/security_armor/sec_caftan
+	purchase_path = /obj/item/clothing/suit/armor/vest/caftan
+	desc = "A long, fitted armored security caftan."
+	cost_per_order = 50
+
+/datum/orderable_item/security_armor/knight_armor_greyscale
+	purchase_path = /obj/item/clothing/suit/armor/riot/knight/greyscale
+	desc = "A classic suit of medieval plate armour."
+	cost_per_order = 55
+
+/datum/orderable_item/security_armor/omon_helmet
+	purchase_path = /obj/item/clothing/head/helmet/toggleable/riot/ussp_riot
+	desc = "A heavy visored anti-riot helmet made of layered aramid and plasteel."
+	cost_per_order = 55
+
+/datum/orderable_item/security_armor/armored_shield
+	purchase_path = /obj/item/shield/riot/ussp
+	desc = "A reinforced riot shield variant for heavy crowd control."
+	cost_per_order = 60
+
+/datum/orderable_item/security_armor/knight_armor_red
+	purchase_path = /obj/item/clothing/suit/armor/riot/knight/red
+	desc = "Red medieval plate armour offering riot-grade melee protection."
+	cost_per_order = 65
+
+/datum/orderable_item/security_armor/knight_armor_blue
+	purchase_path = /obj/item/clothing/suit/armor/riot/knight/blue
+	desc = "Blue medieval plate armour offering riot-grade melee protection."
+	cost_per_order = 65
+
+/datum/orderable_item/security_armor/omon_armor
+	purchase_path = /obj/item/clothing/suit/armor/riot/ussp_riot
+	desc = "Heavy tactical anti-riot armor designed for close-quarters disturbances."
+	cost_per_order = 65
+
+/datum/orderable_item/security_armor/tactical_helmet
+	purchase_path = /obj/item/clothing/head/helmet/specops
+	desc = "A lightweight tactical helmet built to deflect shrapnel and small-arms fire."
+	cost_per_order = 65
+
+/datum/orderable_item/security_armor/tactical_chestplate
+	purchase_path = /obj/item/clothing/suit/armor/vest/specops
+	desc = "A modular tactical chestplate with heavy torso protection."
+	cost_per_order = 75
+
+/datum/orderable_item/security_armor/armored_parka
+	purchase_path = /obj/item/clothing/suit/armor/vest/specops/parka
+	desc = "A warm silver-accented parka worn over a modular armored vest."
+	cost_per_order = 75
+
+/datum/orderable_item/security_armor/omon_shield
+	purchase_path = /obj/item/shield/riot/flash/ussp
+	desc = "An armored strobe shield with a built-in flash for disorienting attackers."
+	cost_per_order = 75
+
+/datum/orderable_item/security_armor/brown_longcoat
+	purchase_path = /obj/item/clothing/suit/armor/vest/parka_long_brown
+	desc = "A warm brown armored longcoat covering torso, arms, and legs."
+	cost_per_order = 80
+
+/datum/orderable_item/security_armor/justice_helmet
+	purchase_path = /obj/item/clothing/head/helmet/toggleable/justice
+	desc = "The legendary flashing siren helmet. WEEEEOOO!"
+	cost_per_order = 80
+
 /datum/orderable_item/security_utility
 	category_index = CATEGORY_SECURITY_UTILITY
 

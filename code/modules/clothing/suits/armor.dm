@@ -922,3 +922,61 @@
 	heat_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	resistance_flags = FIRE_PROOF | ACID_PROOF
 	allowed = list(/obj/item/spear/skybulge)
+
+/obj/item/clothing/suit/armor/vest/bomber
+	name = "security bomber"
+	desc = "A stylish black bomber jacket decorated with a red security stripe on the left. Looks tough."
+	icon = 'icons/psychonaut/obj/clothing/suits/banda/armor.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/suits/banda/armor.dmi'
+	icon_state = "bombersec"
+
+/obj/item/clothing/suit/armor/vest/bomber/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/toggle_icon)
+
+/obj/item/clothing/suit/armor/vest/coat
+	name = "security coat"
+	desc = "A heavy greatcoat reinforced with a protective alloy for both defense and style."
+	icon = 'icons/psychonaut/obj/clothing/suits/banda/armor.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/suits/banda/armor.dmi'
+	icon_state = "secgreatcoat"
+
+/obj/item/clothing/suit/armor/vest/caftan
+	name = "security caftan"
+	desc = "A long, fitted armored caftan built to endure rough shifts in style."
+	icon = 'icons/psychonaut/obj/clothing/suits/banda/armor.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/suits/banda/armor.dmi'
+	icon_state = "seccaftan"
+
+/obj/item/clothing/suit/armor/riot/ussp_riot
+	name = "OMON riot armor"
+	desc = "Heavy tactical anti-riot armor issued to rapid-response squads for breaking up disturbances."
+	icon = 'icons/psychonaut/obj/clothing/suits/banda/armor.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/suits/banda/armor.dmi'
+	icon_state = "ussp_riot"
+
+/obj/item/clothing/suit/armor/vest/specops
+	name = "tactical chestplate armor"
+	desc = "A modular armored chestplate balancing comfort, light weight, and solid torso protection."
+	icon = 'icons/psychonaut/obj/clothing/suits/banda/armor.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/suits/banda/armor.dmi'
+	icon_state = "specops_armor"
+	armor_type = /datum/armor/vest_marine
+	clothing_flags = THICKMATERIAL
+	body_parts_covered = CHEST|GROIN
+	resistance_flags = FIRE_PROOF | ACID_PROOF
+
+/obj/item/clothing/suit/armor/vest/specops/parka
+	name = "silver-coated armored jacket"
+	desc = "A warm silver-accented parka worn over a modular armored vest, hiding the plating from prying eyes."
+	icon_state = "specops_parka"
+	body_parts_covered = CHEST|GROIN|ARMS
+
+/obj/item/clothing/suit/armor/vest/parka_long_brown
+	name = "brown armored longcoat"
+	desc = "A warm light-brown longcoat lined with stitched armor plates for both weather and combat protection."
+	icon = 'icons/psychonaut/obj/clothing/suits/banda/armor.dmi'
+	worn_icon = 'icons/psychonaut/mob/clothing/suits/banda/armor.dmi'
+	icon_state = "gard_long"
+	body_parts_covered = CHEST|GROIN|ARMS|LEGS
+	armor_type = /datum/armor/vest_marine

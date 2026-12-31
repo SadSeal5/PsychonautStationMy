@@ -496,4 +496,16 @@
 	armor_type = /datum/armor/item_shield/improvised
 	block_sound = 'sound/items/trayhit/trayhit2.ogg'
 
+/obj/item/shield/riot/ussp
+	name = "armored shield"
+	icon = 'icons/psychonaut/obj/weapons/banda/shields.dmi'
+	lefthand_file = 'icons/psychonaut/mob/inhands/banda/shields_lefthand.dmi'
+	righthand_file = 'icons/psychonaut/mob/inhands/banda/shields_righthand.dmi'
+
+/obj/item/shield/riot/flash/ussp
+	name = "OMON shield"
+	icon = 'icons/psychonaut/obj/weapons/banda/shields.dmi'
+	lefthand_file = 'icons/psychonaut/mob/inhands/banda/shields_lefthand.dmi'
+	righthand_file = 'icons/psychonaut/mob/inhands/banda/shields_righthand.dmi'
+
 #undef WEAPON_BASH_COOLDOWN
